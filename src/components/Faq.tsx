@@ -46,9 +46,9 @@ export function Faq() {
                           aria-expanded={isOpen}
                           aria-controls={panel}
                           onClick={() => setOpen(isOpen ? null : i)}
-                          className="flex w-full items-start justify-between gap-6 px-6 py-6 text-start md:px-8 md:py-7"
+                          className="flex w-full items-start justify-between gap-4 px-5 py-5 text-start md:gap-6 md:px-8 md:py-7"
                         >
-                          <span className="font-display text-[clamp(1.3rem,1.8vw,1.65rem)] leading-snug">{item.q}</span>
+                          <span className="font-display text-[1.125rem] leading-snug md:text-[clamp(1.3rem,1.8vw,1.65rem)]">{item.q}</span>
                           <Plus
                             size={22}
                             strokeWidth={1.25}

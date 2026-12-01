@@ -40,3 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 *.zip
+
+# bookings database
+/data/
+
+# keep the example env file
+!.env.example

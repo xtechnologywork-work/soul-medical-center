@@ -1,22 +1,41 @@
 # Soul Medical Center — website
 
 Bilingual (English / Arabic RTL) website for Soul Medical Center, Manarat Lusail, Qatar.
-Next.js 16 (App Router, static export) · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide.
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide · SQLite (Node's built-in `node:sqlite`).
 
 ## Run
 
+Needs Node.js 22.13 or newer.
+
 ```bash
 npm install
-npm run dev          # http://localhost:3000  (Arabic: /ar/)
-npm run build        # static site written to ./out
+cp .env.example .env.local   # then set the admin login and a session secret
+npm run dev                  # http://localhost:3000  (Arabic: /ar/, dashboard: /admin/)
+npm run build && npm start   # production
 ```
 
-`./out` is a plain static site: upload it to any host (Vercel, Netlify, Cloudflare Pages, S3, cPanel).
-Set the real domain before building so canonical URLs, Open Graph and the sitemap are correct:
+The public pages are prerendered; the server adds the bookings API and the `/admin/` dashboard.
+Host it anywhere that runs a Node.js server and keeps files between restarts (a VPS, a cPanel
+Node.js app, Railway, Render). Serverless hosts such as Vercel need the storage in `src/lib/db.ts`
+moved to a hosted database first. Serve it over HTTPS: the admin session cookie is HTTPS-only in production.
 
-```bash
-NEXT_PUBLIC_SITE_URL=https://your-domain.qa npm run build
-```
+Environment variables (see `.env.example`):
+
+| Variable | What |
+| --- | --- |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | The one dashboard login. Changing either signs everyone out. |
+| `SESSION_SECRET` | 32+ random characters used to sign the login cookie |
+| `DATABASE_PATH` | Bookings database file (default `./data/soul.db`). **Back it up.** |
+| `NEXT_PUBLIC_SITE_URL` | The real domain, for canonical URLs, Open Graph and the sitemap |
+
+## Bookings dashboard (`/admin/`)
+
+Every booking sent from the website's form is saved and shows up here.
+The dashboard lists the requests, filters them by status (New, Confirmed, Done, Cancelled),
+searches by name or phone, and shows them on a month calendar. Opening a booking lets the team
+set the status, appointment date and time and private notes, call the patient, or open WhatsApp
+with a confirmation message written in the patient's language. Bookings taken by phone can be
+added by hand. Sessions last 12 hours.
 
 ## Where to edit things
 
@@ -43,9 +62,9 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.qa npm run build
 
 ## Booking
 
-There is no backend. The form validates, then opens WhatsApp (`wa.me/97444446388`) with a
-formatted request message, and tells the visitor the clinic must confirm the appointment.
-Nothing is stored on the website. A live preview shows the message as it is written.
+The form validates, saves the booking to the database (`POST /api/bookings/`, rate limited,
+with a hidden spam trap) and thanks the visitor: the booking has been received and the team will
+contact them to confirm. If saving fails, the visitor is asked to try again or call the clinic.
 
 ## Content to confirm with the clinic before launch
 

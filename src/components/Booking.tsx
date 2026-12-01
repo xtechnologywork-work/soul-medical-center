@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowRight, Check, Copy, Phone } from "lucide-react";
-import { clinic, treatments, whatsappLink } from "@/content/clinic";
+import { ArrowRight, Check, Phone } from "lucide-react";
+import { clinic, treatments } from "@/content/clinic";
 import { useSite } from "./SiteContext";
 import { EASE, Reveal } from "./Reveal";
-import { WhatsAppIcon } from "./icons";
 
 type Fields = { name: string; phone: string; treatment: string; date: string; time: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
@@ -30,7 +29,8 @@ export function Booking() {
   const [errors, setErrors] = useState<Errors>({});
   const [attempted, setAttempted] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
-  const [copied, setCopied] = useState(false);
+  const [sendError, setSendError] = useState(false);
+  const [sent, setSent] = useState<Fields | null>(null);
   const [minDate, setMinDate] = useState<string | undefined>(undefined);
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
@@ -56,21 +56,6 @@ export function Booking() {
     }).format(new Date(y, m - 1, d));
   };
 
-  const message = useMemo(() => {
-    const m = t.booking.message;
-    const lines = [m.greeting, ""];
-    if (fields.name.trim()) lines.push(`${m.name}: ${fields.name.trim()}`);
-    if (fields.phone.trim()) lines.push(`${m.phone}: ${fields.phone.trim()}`);
-    if (fields.treatment) lines.push(`${m.treatment}: ${treatmentLabel(fields.treatment)}`);
-    if (fields.date) lines.push(`${m.date}: ${dateLabel(fields.date)}`);
-    if (fields.time) lines.push(`${m.time}: ${timeLabel(fields.time)}`);
-    if (fields.message.trim()) lines.push(`${m.note}: ${fields.message.trim()}`);
-    lines.push("", m.closing);
-    return lines.join("\n");
-  }, [fields, t, lang]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const hasContent = Object.values(fields).some((v) => v.trim() !== "");
-
   const validate = (s: Fields): Errors => {
     const e: Errors = {};
     if (s.name.trim().length < 2) e.name = t.booking.errors.name;
@@ -89,9 +74,10 @@ export function Booking() {
     if (attempted) setErrors(validate(next));
   };
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAttempted(true);
+    setSendError(false);
     const errs = validate(fields);
     setErrors(errs);
     const first = (Object.keys(errs) as (keyof Fields)[])[0];
@@ -100,22 +86,20 @@ export function Booking() {
       return;
     }
     setStatus("sending");
-    const win = window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
-    // Some browsers return null with noopener even on success; the success panel always offers a direct link.
-    void win;
-    window.setTimeout(() => {
+    const honeypot = (formRef.current?.elements.namedItem("company") as HTMLInputElement | null)?.value ?? "";
+    try {
+      const res = await fetch("/api/bookings/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...fields, lang, company: honeypot }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setSent(fields);
       setStatus("done");
       window.setTimeout(() => successRef.current?.focus(), 50);
-    }, 400);
-  };
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(message);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      /* clipboard unavailable: the message is still visible to select manually */
+      setStatus("idle");
+      setSendError(true);
     }
   };
 
@@ -125,6 +109,8 @@ export function Booking() {
     setErrors({});
     setAttempted(false);
     setStatus("idle");
+    setSent(null);
+    setSendError(false);
     window.setTimeout(() => document.getElementById("booking-name")?.focus(), 50);
   };
 
@@ -159,29 +145,20 @@ export function Booking() {
         </Reveal>
       </div>
       <div className="frame mt-12 grid gap-14 md:mt-16 md:grid-cols-12 md:gap-x-8 lg:gap-x-12">
-        {/* Left: invitation, direct contact, live message preview */}
+        {/* Left: invitation and direct contact */}
         <div className="md:col-span-5">
           <div className="md:sticky md:top-28">
             <Reveal delay={0.08}>
               <p className="lede max-w-[30rem]">{t.booking.support}</p>
             </Reveal>
             <Reveal delay={0.14}>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
-                <a href={clinic.phone.tel} className="btn btn-tint justify-start sm:justify-center">
+              <div className="mt-9">
+                <a href={clinic.phone.tel} className="btn btn-tint">
                   <Phone size={18} strokeWidth={1.5} aria-hidden />
                   <span>{t.booking.call}</span>
                 </a>
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-tint justify-start sm:justify-center">
-                  <WhatsAppIcon className="h-[18px] w-[18px]" />
-                  <span>{t.booking.whatsapp}</span>
-                </a>
               </div>
               <p className="mt-6 max-w-[30rem] text-[1rem] text-cocoa">{t.booking.orForm}</p>
-            </Reveal>
-
-            {/* Live preview of the WhatsApp message */}
-            <Reveal delay={0.2} className="mt-10 hidden md:block">
-              <MessagePreview title={t.booking.preview.title} empty={t.booking.preview.empty} text={hasContent ? message : ""} />
             </Reveal>
           </div>
         </div>
@@ -208,6 +185,13 @@ export function Booking() {
                         {t.booking.errors.summary}
                       </p>
                     )}
+                    {/* Spam trap: hidden from people and screen readers, filled in only by bots. */}
+                    <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                      <label>
+                        Company
+                        <input type="text" name="company" tabIndex={-1} autoComplete="off" defaultValue="" />
+                      </label>
+                    </div>
                     <div className="grid gap-6 sm:grid-cols-2">
                       <div className="sm:col-span-2">
                         {label("name", f.name)}
@@ -282,13 +266,15 @@ export function Booking() {
                       </div>
                     </div>
 
-                    <div className="mt-8 md:hidden">
-                      <MessagePreview title={t.booking.preview.title} empty={t.booking.preview.empty} text={hasContent ? message : ""} />
-                    </div>
 
-                    <button type="submit" className="btn btn-dark mt-9 w-full sm:w-auto" disabled={status === "sending"} aria-busy={status === "sending"}>
-                      <WhatsAppIcon className="h-5 w-5" />
+                    {sendError && (
+                      <p role="alert" className="mt-8 bg-[#f4e1dc] px-4 py-3 text-[0.95rem] text-[#7a2c22]">
+                        {t.booking.errors.send}
+                      </p>
+                    )}
+                    <button type="submit" className="btn btn-dark mt-8 w-full sm:w-auto" disabled={status === "sending"} aria-busy={status === "sending"}>
                       {status === "sending" ? f.sending : f.submit}
+                      {status !== "sending" && <ArrowRight className="arrow" size={18} strokeWidth={1.5} aria-hidden />}
                     </button>
                     <p id={`${uid}-confirm`} className="mt-5 text-[0.95rem] font-medium">
                       {f.confirmNote}
@@ -312,24 +298,20 @@ export function Booking() {
                     </span>
                     <h3 className="mt-6 font-display text-[clamp(2rem,3vw,2.75rem)] leading-tight">{t.booking.success.title}</h3>
                     <p className="mt-4 max-w-[32rem] text-[1.0625rem]">{t.booking.success.body}</p>
-                    <p className="mt-3 max-w-[32rem] text-[0.95rem] font-medium">{f.confirmNote}</p>
-                    <pre className="mt-7 whitespace-pre-wrap bg-ivory p-5 font-sans text-[0.95rem] leading-relaxed" dir="auto">
-                      {message}
-                    </pre>
-                    <div className="mt-7 flex flex-wrap gap-3">
-                      <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn-dark">
-                        <WhatsAppIcon className="h-5 w-5" />
-                        {t.booking.success.reopen}
-                      </a>
-                      <button type="button" onClick={copy} className="btn btn-light">
-                        {copied ? <Check size={18} strokeWidth={1.5} aria-hidden /> : <Copy size={18} strokeWidth={1.5} aria-hidden />}
-                        {copied ? t.booking.success.copied : t.booking.success.copy}
-                      </button>
-                      <button type="button" onClick={reset} className="link-arrow inline-flex items-center gap-2 px-2 py-3 text-[0.975rem] font-medium">
-                        <span className="link-draw">{t.booking.success.again}</span>
-                        <ArrowRight className="arrow" size={16} strokeWidth={1.5} aria-hidden />
-                      </button>
-                    </div>
+                    {sent && (
+                      <dl className="mt-7 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 bg-ivory p-5 text-[0.98rem]">
+                        <dt className="text-cocoa">{f.treatment}</dt>
+                        <dd>{treatmentLabel(sent.treatment)}</dd>
+                        <dt className="text-cocoa">{f.date}</dt>
+                        <dd>{dateLabel(sent.date)}</dd>
+                        <dt className="text-cocoa">{f.time}</dt>
+                        <dd>{timeLabel(sent.time)}</dd>
+                      </dl>
+                    )}
+                    <button type="button" onClick={reset} className="link-arrow mt-7 inline-flex items-center gap-2 py-2 text-[0.975rem] font-medium">
+                      <span className="link-draw">{t.booking.success.again}</span>
+                      <ArrowRight className="arrow" size={16} strokeWidth={1.5} aria-hidden />
+                    </button>
                   </m.div>
                 )}
               </AnimatePresence>
@@ -338,25 +320,5 @@ export function Booking() {
         </div>
       </div>
     </section>
-  );
-}
-
-function MessagePreview({ title, empty, text }: { title: string; empty: string; text: string }) {
-  return (
-    <div className="bg-cream p-6">
-      <p className="flex items-center gap-2 text-[0.95rem] font-medium">
-        <WhatsAppIcon className="h-[18px] w-[18px] text-cocoa" />
-        {title}
-      </p>
-      <div className="mt-4 bg-ivory p-5">
-        {text ? (
-          <p className="whitespace-pre-wrap text-[0.95rem] leading-relaxed" dir="auto">
-            {text}
-          </p>
-        ) : (
-          <p className="text-[0.95rem] text-cocoa">{empty}</p>
-        )}
-      </div>
-    </div>
   );
 }

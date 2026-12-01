@@ -108,7 +108,7 @@ export function Hero() {
       <m.div style={{ y: copyY, opacity: copyOpacity }} className="frame flex h-full flex-col justify-end pb-[clamp(5.5rem,11vh,7.5rem)] md:pb-[clamp(2.5rem,7vh,5rem)]">
         <div className="grid items-end gap-10 md:grid-cols-12">
           <div className="md:col-span-9 lg:col-span-8">
-            <h1 className="display text-[clamp(3rem,6.7vw,7.5rem)]">
+            <h1 className="display text-[clamp(1.85rem,9.4vw,3rem)] md:text-[clamp(3rem,6.7vw,7.5rem)]">
               {t.hero.title.map((line, i) => (
                 <span key={line} className="block overflow-hidden pb-[0.06em]">
                   <span className="hero-line block" style={{ animationDelay: `${lineDelay(i)}s` }}>

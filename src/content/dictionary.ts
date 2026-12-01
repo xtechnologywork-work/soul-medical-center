@@ -91,7 +91,6 @@ export type Dictionary = {
     title: string;
     support: string;
     call: string;
-    whatsapp: string;
     orForm: string;
     form: {
       name: string;
@@ -120,25 +119,12 @@ export type Dictionary = {
       datePast: string;
       time: string;
       summary: string;
+      send: string;
     };
-    preview: { title: string; empty: string };
     success: {
       title: string;
       body: string;
-      reopen: string;
-      copy: string;
-      copied: string;
       again: string;
-    };
-    message: {
-      greeting: string;
-      name: string;
-      phone: string;
-      treatment: string;
-      date: string;
-      time: string;
-      note: string;
-      closing: string;
     };
   };
   location: {
@@ -177,9 +163,9 @@ export type Dictionary = {
 
 const en: Dictionary = {
   meta: {
-    title: "Soul Medical Center | Beauty, Aesthetics & Medical Care in Lusail",
+    title: "Soul Medical Center | Laser, HydraFacial and skin care in Lusail",
     description:
-      "Discover Soul Medical Center in Lusail, Qatar. Explore our treatments and enjoy a personalized beauty and wellness experience. Contact us to book your appointment.",
+      "Laser hair removal, HydraFacial and dermatology at Soul Medical Center in Manarat Lusail, Qatar. See the treatments and request an appointment.",
     ogAlt: "Soul Medical Center lounge overlooking Lusail at dusk",
   },
   skip: "Skip to content",
@@ -187,10 +173,10 @@ const en: Dictionary = {
     home: "Home",
     about: "About Soul",
     treatments: "Treatments",
-    clinic: "Our Clinic",
+    clinic: "Our clinic",
     reviews: "Reviews",
     contact: "Contact",
-    book: "Book Appointment",
+    book: "Book appointment",
     menu: "Open menu",
     close: "Close menu",
     switchTo: "عربي",
@@ -199,11 +185,11 @@ const en: Dictionary = {
   },
   wordmarkSub: "Medical Center",
   hero: {
-    title: ["Where Beauty", "Meets Wellness."],
+    title: ["Skin and laser care", "in Lusail"],
     support:
-      "Discover a personalized experience of beauty, care, and confidence in a space designed around you.",
-    primary: "Book Your Appointment",
-    secondary: "Explore Soul",
+      "Laser hair removal, HydraFacial and dermatology in Manarat Lusail.",
+    primary: "Book your appointment",
+    secondary: "About the clinic",
     reviews: "161 Google reviews",
     place: "Manarat Lusail, Qatar",
     scroll: "Scroll to explore",
@@ -222,15 +208,15 @@ const en: Dictionary = {
     hoursLabel: "Listed opening hours",
   },
   about: {
-    title: "A Space Designed Around You.",
-    body: "At Soul Medical Center, every experience is designed around your comfort, confidence, and individual needs. Discover a welcoming environment where beauty, care, and attention come together to make every visit feel special.",
-    cta: "Book Your Appointment",
+    title: "Our clinic in Manarat Lusail",
+    body: "Each visit to Soul Medical Center is planned around your comfort, confidence and individual needs, in a welcoming space.",
+    cta: "Book your appointment",
     imageAlt: "Soul Medical Center reception with the SOUL sign, pendant lights and sea view",
     image2Alt: "The Soul lounge with a glass chandelier, soft sofas and floor-to-ceiling windows",
     caption: "Reception and lounge, Manarat Lusail",
   },
   treatments: {
-    title: "Treatments at Soul.",
+    title: "Treatments at Soul",
     intro:
       "Every treatment begins with a conversation about you. Choose a treatment to learn more, or ask the team to guide you.",
     learnMore: "Learn more",
@@ -240,7 +226,7 @@ const en: Dictionary = {
     otherCta: "Ask on WhatsApp",
     items: {
       "laser-hair-removal": {
-        name: "Laser Hair Removal",
+        name: "Laser hair removal",
         short: "Laser sessions for smoother skin, planned around your skin and hair after a consultation.",
         details: [
           "Results build over a course of sessions. Your specialist will recommend how many you need and how far apart to book them.",
@@ -256,7 +242,7 @@ const en: Dictionary = {
         ],
       },
       dermatology: {
-        name: "Dermatology & Skin Care",
+        name: "Dermatology and skin care",
         short: "Dermatological consultations and skin care, with recommendations shaped around your skin.",
         details: [
           "Bring a list of the products and any medication you currently use. It helps the team understand your skin.",
@@ -271,30 +257,30 @@ const en: Dictionary = {
     },
   },
   why: {
-    title: "Care That Feels Different.",
+    title: "What to expect at Soul",
     intro: "Four things guide every visit to Soul.",
     items: [
       {
-        title: "Personalized Experience",
-        body: "Every visit is approached with attention to individual needs and preferences.",
+        title: "Personal attention",
+        body: "We pay attention to your needs and preferences at every visit.",
       },
       {
-        title: "Professional Care",
-        body: "A focus on professionalism, hygiene, and responsible care.",
+        title: "Professional care",
+        body: "Professionalism, hygiene and responsible care.",
       },
       {
-        title: "Comfort & Privacy",
-        body: "A welcoming environment where patients feel relaxed, respected, and comfortable.",
+        title: "Comfort and privacy",
+        body: "A welcoming place where patients feel relaxed, respected and comfortable.",
       },
       {
-        title: "Modern Experience",
-        body: "A contemporary clinic environment designed to create a smooth and enjoyable patient experience.",
+        title: "A modern clinic",
+        body: "A contemporary clinic, set up so your visit runs smoothly.",
       },
     ],
     imageAlt: "Evening light over Lusail and its twin towers, seen from the Soul lounge",
   },
   gallery: {
-    title: "Inside Soul.",
+    title: "Inside Soul",
     intro: "Step inside before your first visit: the lounge, the reception, the treatment rooms and the view.",
     open: "View larger",
     close: "Close gallery",
@@ -314,7 +300,7 @@ const en: Dictionary = {
     },
   },
   reviews: {
-    title: "What Patients Notice.",
+    title: "What patients notice",
     outOf: "out of 5",
     count: "161 Google reviews",
     intro: "The themes patients return to most often in their Google reviews of Soul.",
@@ -330,12 +316,11 @@ const en: Dictionary = {
     starsLabel: "Rated 4.4 out of 5",
   },
   booking: {
-    title: "Your Soul Experience Starts Here.",
+    title: "Book a visit",
     support:
-      "Take the first step toward your next beauty and wellness experience. Our team is here to help you find the right treatment and schedule your visit.",
+      "Our team will help you choose a treatment and arrange your visit.",
     call: "Call 4444 6388",
-    whatsapp: "WhatsApp +974 4444 6388",
-    orForm: "Or send a request. It opens WhatsApp with your details written out for you.",
+    orForm: "Or send the form, and the team will contact you to confirm.",
     form: {
       name: "Full name",
       phone: "Phone number",
@@ -354,10 +339,10 @@ const en: Dictionary = {
       message: "Message",
       messageHint: "Anything you would like the team to know. Please don't share medical records here.",
       optional: "optional",
-      submit: "Book My Appointment",
-      sending: "Opening WhatsApp…",
+      submit: "Book my appointment",
+      sending: "Sending…",
       confirmNote: "This is a request. The clinic will contact you to confirm your appointment.",
-      privacy: "Your details go straight to the clinic's WhatsApp. Nothing is stored on this website.",
+      privacy: "Your details go to the Soul team only.",
     },
     errors: {
       name: "Please enter your full name.",
@@ -367,30 +352,17 @@ const en: Dictionary = {
       datePast: "Please choose today or a later date.",
       time: "Please choose a preferred time.",
       summary: "Please check the highlighted fields.",
+      send: "We couldn't send your booking. Please try again, or call 4444 6388.",
     },
-    preview: { title: "Your message to Soul", empty: "Fill in the form and your message appears here." },
     success: {
-      title: "Your request is ready.",
-      body: "WhatsApp has opened with your message. Press send, and the Soul team will reply to confirm your appointment.",
-      reopen: "Open WhatsApp again",
-      copy: "Copy message",
-      copied: "Copied",
-      again: "Start a new request",
-    },
-    message: {
-      greeting: "Hello Soul Medical Center, I would like to request an appointment.",
-      name: "Name",
-      phone: "Phone",
-      treatment: "Treatment",
-      date: "Preferred date",
-      time: "Preferred time",
-      note: "Message",
-      closing: "I understand the appointment needs to be confirmed by the clinic. Thank you.",
+      title: "Your booking has been received.",
+      body: "Thank you. The Soul team will contact you soon to confirm your appointment.",
+      again: "Make another booking",
     },
   },
   location: {
-    title: "Find Your Moment at Soul.",
-    intro: "Find us in Manarat Lusail, in the heart of Lusail City.",
+    title: "Find us in Lusail",
+    intro: "The clinic is in Manarat Lusail, Lusail City.",
     addressLabel: "Address",
     plusCode: "Plus Code",
     phoneLabel: "Phone",
@@ -404,20 +376,20 @@ const en: Dictionary = {
     mapTitle: "Map showing Soul Medical Center in Manarat Lusail",
   },
   faq: {
-    title: "Questions, Answered.",
+    title: "Common questions",
     intro: "Can't find what you need? Call 4444 6388 or send us a WhatsApp message.",
     items: [
       {
-        q: "What treatments are available at Soul Medical Center?",
+        q: "What treatments does Soul offer?",
         a: "Soul offers laser hair removal, HydraFacial and dermatological skin care. For the full, current treatment menu, call 4444 6388 or message the team on WhatsApp.",
       },
       {
         q: "How can I book an appointment?",
-        a: "Send a request with the form on this page, which opens WhatsApp with your details, or call 4444 6388. The clinic will confirm your appointment time with you.",
+        a: "Send a request with the form on this page, or call 4444 6388. The clinic will contact you to confirm your appointment time.",
       },
       {
         q: "Where is the clinic located?",
-        a: "Soul Medical Center is in Manarat Lusail, Lusail City, Lusail, Qatar (Plus Code 9GPG+JXC). Use the map on this page for directions.",
+        a: "Soul Medical Center is in Manarat Lusail, Lusail City, Qatar (Plus Code 9GPG+JXC). Use the map on this page for directions.",
       },
       {
         q: "How can I contact Soul Medical Center?",
@@ -428,7 +400,7 @@ const en: Dictionary = {
         a: "Your first visit starts with a conversation about your goals and any relevant history, so the team can recommend what suits you. Arriving a few minutes early gives you time to settle in.",
       },
       {
-        q: "How should I prepare for a laser appointment?",
+        q: "How do I prepare for laser?",
         a: "Follow the instructions the clinic gives you when you book. Typically you will be asked to shave the area beforehand and avoid tanning and waxing in the weeks before. Tell the team about any medication or skin concerns.",
       },
       {
@@ -438,7 +410,7 @@ const en: Dictionary = {
     ],
   },
   footer: {
-    line: "Beauty, care and confidence in Lusail.",
+    line: "Skin and laser care in Lusail.",
     visit: "Visit",
     contact: "Contact",
     explore: "Explore",
@@ -448,14 +420,14 @@ const en: Dictionary = {
     backToTop: "Back to top",
     faq: "FAQ",
   },
-  mobileBar: { call: "Call", whatsapp: "WhatsApp", book: "Book", label: "Quick contact" },
+  mobileBar: { call: "Call", whatsapp: "WhatsApp", book: "Book a visit", label: "Quick contact" },
 };
 
 const ar: Dictionary = {
   meta: {
-    title: "مركز سول الطبي | الجمال والتجميل والرعاية الطبية في لوسيل",
+    title: "مركز سول الطبي | الليزر والهيدرافيشل والعناية بالبشرة في لوسيل",
     description:
-      "اكتشف مركز سول الطبي في لوسيل، قطر. تعرّف على علاجاتنا واستمتع بتجربة جمال وعناية مصمّمة لك. تواصل معنا لحجز موعدك.",
+      "إزالة الشعر بالليزر والهيدرافيشل والعلاجات الجلدية في مركز سول الطبي بمنارات لوسيل، قطر. تعرّف على العلاجات وأرسل طلب موعد.",
     ogAlt: "صالة مركز سول الطبي المطلّة على لوسيل عند الغروب",
   },
   skip: "تخطَّ إلى المحتوى",
@@ -475,10 +447,10 @@ const ar: Dictionary = {
   },
   wordmarkSub: "المركز الطبي",
   hero: {
-    title: ["جمالك يبدأ", "من هنا"],
-    support: "تجربة متكاملة من العناية والجمال، في بيئة تجمع بين الراحة والاهتمام والتخصص الطبي.",
+    title: ["العناية بالبشرة والليزر", "في لوسيل"],
+    support: "إزالة الشعر بالليزر والهيدرافيشل والعلاجات الجلدية في منارات لوسيل.",
     primary: "احجز موعدك",
-    secondary: "اكتشف سول",
+    secondary: "تعرّف على المركز",
     reviews: "161 تقييمًا على Google",
     place: "منارات لوسيل، قطر",
     scroll: "مرّر للاستكشاف",
@@ -497,15 +469,15 @@ const ar: Dictionary = {
     hoursLabel: "ساعات العمل المدرجة",
   },
   about: {
-    title: "مساحة صُمّمت من أجلك.",
-    body: "في مركز سول الطبي، صُمّمت كل تجربة حول راحتك وثقتك واحتياجاتك الخاصة. اكتشف بيئة دافئة يجتمع فيها الجمال والعناية والاهتمام، لتكون كل زيارة مميزة.",
+    title: "مركزنا في منارات لوسيل",
+    body: "نخطط لكل زيارة إلى مركز سول الطبي وفق راحتك وثقتك واحتياجاتك الخاصة، في مكان مرحّب.",
     cta: "احجز موعدك",
     imageAlt: "استقبال مركز سول الطبي مع شعار سول وإضاءة معلّقة وإطلالة على البحر",
     image2Alt: "صالة سول بثريا زجاجية وأرائك ناعمة ونوافذ ممتدة من الأرض إلى السقف",
     caption: "الاستقبال والصالة، منارات لوسيل",
   },
   treatments: {
-    title: "العلاجات في سول.",
+    title: "العلاجات في سول",
     intro: "يبدأ كل علاج بحوار عنك. اختر علاجًا لمعرفة المزيد، أو اطلب من فريقنا إرشادك.",
     learnMore: "اعرف المزيد",
     showLess: "عرض أقل",
@@ -545,18 +517,18 @@ const ar: Dictionary = {
     },
   },
   why: {
-    title: "رعاية بإحساس مختلف.",
+    title: "ما ينتظرك في سول",
     intro: "أربعة مبادئ ترافق كل زيارة إلى سول.",
     items: [
-      { title: "تجربة شخصية", body: "نتعامل مع كل زيارة باهتمام باحتياجاتك وتفضيلاتك الخاصة." },
-      { title: "رعاية احترافية", body: "تركيز على الاحترافية والنظافة والرعاية المسؤولة." },
-      { title: "راحة وخصوصية", body: "بيئة مرحّبة يشعر فيها المراجعون بالاسترخاء والاحترام والراحة." },
-      { title: "تجربة عصرية", body: "بيئة عيادة معاصرة صُمّمت لتجربة سلسة وممتعة." },
+      { title: "اهتمام شخصي", body: "نهتم باحتياجاتك وتفضيلاتك في كل زيارة." },
+      { title: "رعاية احترافية", body: "احترافية ونظافة ورعاية مسؤولة." },
+      { title: "راحة وخصوصية", body: "مكان مرحّب يشعر فيه المراجعون بالاسترخاء والاحترام والراحة." },
+      { title: "مركز عصري", body: "مركز معاصر مهيأ لتسير زيارتك بسلاسة." },
     ],
     imageAlt: "ضوء المساء فوق لوسيل وأبراجها، كما يبدو من صالة سول",
   },
   gallery: {
-    title: "داخل سول.",
+    title: "داخل سول",
     intro: "تجوّل في المكان قبل زيارتك الأولى: الصالة والاستقبال وغرف العلاج والإطلالة.",
     open: "عرض بحجم أكبر",
     close: "إغلاق المعرض",
@@ -576,7 +548,7 @@ const ar: Dictionary = {
     },
   },
   reviews: {
-    title: "ما يلاحظه مراجعونا.",
+    title: "ما يلاحظه مراجعونا",
     outOf: "من 5",
     count: "161 تقييمًا على Google",
     intro: "أكثر ما يتكرر في تقييمات المراجعين لمركز سول على Google.",
@@ -585,19 +557,18 @@ const ar: Dictionary = {
       { title: "فريق لطيف ومتفهّم", body: "يصف المراجعون فريقًا يستمع إليهم ويمنحهم الطمأنينة." },
       { title: "جلسات ليزر مريحة", body: "كثيرًا ما توصف مواعيد الليزر بأنها مريحة وتحظى بعناية جيدة." },
       { title: "بيئة مرحّبة", body: "يُذكر المركز كثيرًا بأنه هادئ وجميل ومرحّب." },
-      { title: "معدات نظيفة", body: "يشير المراجعون إلى غرف نظيفة ومعدات معتنى بها وفق معايير النظافة." },
+      { title: "معدات نظيفة", body: "يشير المراجعون إلى غرف نظيفة ومعدات نظيفة ومعتنى بها." },
       { title: "تجربة إيجابية", body: "تصف تقييمات كثيرة زيارة يرغب أصحابها في تكرارها." },
     ],
     cta: "اقرأ التقييمات على Google",
     starsLabel: "تقييم 4.4 من 5",
   },
   booking: {
-    title: "تجربتك في سول تبدأ هنا.",
+    title: "احجز زيارتك",
     support:
-      "اتخذ الخطوة الأولى نحو تجربتك القادمة في الجمال والعناية. فريقنا هنا لمساعدتك في اختيار العلاج المناسب وتحديد موعد زيارتك.",
+      "يساعدك فريقنا في اختيار العلاج المناسب وترتيب زيارتك.",
     call: "اتصل على ⁦4444 6388⁩",
-    whatsapp: "واتساب ⁦+974 4444 6388⁩",
-    orForm: "أو أرسل طلبًا، وسيُفتح واتساب برسالة جاهزة تتضمن بياناتك.",
+    orForm: "أو أرسل النموذج، وسيتواصل معك الفريق لتأكيد الموعد.",
     form: {
       name: "الاسم الكامل",
       phone: "رقم الهاتف",
@@ -617,9 +588,9 @@ const ar: Dictionary = {
       messageHint: "أي معلومة تود أن يعرفها الفريق. يُرجى عدم مشاركة سجلات طبية هنا.",
       optional: "اختياري",
       submit: "احجز موعدي",
-      sending: "جارٍ فتح واتساب…",
+      sending: "جارٍ الإرسال…",
       confirmNote: "هذا طلب حجز، وسيتواصل معك المركز لتأكيد موعدك.",
-      privacy: "تُرسل بياناتك مباشرة إلى واتساب المركز، ولا يُحفظ أي شيء على هذا الموقع.",
+      privacy: "تصل بياناتك إلى فريق سول فقط.",
     },
     errors: {
       name: "يُرجى إدخال اسمك الكامل.",
@@ -629,30 +600,17 @@ const ar: Dictionary = {
       datePast: "يُرجى اختيار تاريخ اليوم أو تاريخ لاحق.",
       time: "يُرجى اختيار الوقت المفضّل.",
       summary: "يُرجى مراجعة الحقول المحدّدة.",
+      send: "تعذّر إرسال حجزك. حاول مرة أخرى، أو اتصل على ⁦4444 6388⁩.",
     },
-    preview: { title: "رسالتك إلى سول", empty: "املأ النموذج وستظهر رسالتك هنا." },
     success: {
-      title: "طلبك جاهز.",
-      body: "فُتح واتساب برسالتك. اضغط إرسال، وسيرد عليك فريق سول لتأكيد موعدك.",
-      reopen: "افتح واتساب مجددًا",
-      copy: "نسخ الرسالة",
-      copied: "تم النسخ",
-      again: "طلب جديد",
-    },
-    message: {
-      greeting: "مرحبًا مركز سول الطبي، أود طلب موعد.",
-      name: "الاسم",
-      phone: "الهاتف",
-      treatment: "العلاج",
-      date: "التاريخ المفضّل",
-      time: "الوقت المفضّل",
-      note: "رسالة",
-      closing: "أعلم أن الموعد يحتاج إلى تأكيد من المركز. شكرًا لكم.",
+      title: "وصلنا حجزك.",
+      body: "شكرًا لك. سيتواصل معك فريق سول قريبًا لتأكيد موعدك.",
+      again: "حجز جديد",
     },
   },
   location: {
-    title: "لحظتك في سول بانتظارك.",
-    intro: "تجدنا في منارات لوسيل، في قلب مدينة لوسيل.",
+    title: "موقعنا في لوسيل",
+    intro: "تجدنا في منارات لوسيل بمدينة لوسيل.",
     addressLabel: "العنوان",
     plusCode: "رمز Plus Code",
     phoneLabel: "الهاتف",
@@ -666,20 +624,20 @@ const ar: Dictionary = {
     mapTitle: "خريطة توضح موقع مركز سول الطبي في منارات لوسيل",
   },
   faq: {
-    title: "أسئلة وأجوبة.",
+    title: "أسئلة شائعة",
     intro: "لم تجد ما تبحث عنه؟ اتصل على ⁦4444 6388⁩ أو راسلنا عبر واتساب.",
     items: [
       {
         q: "ما العلاجات المتوفرة في مركز سول الطبي؟",
-        a: "يقدّم سول إزالة الشعر بالليزر والهيدرافيشل والعناية الجلدية بالبشرة. لمعرفة قائمة العلاجات الكاملة والحالية، اتصل على ⁦4444 6388⁩ أو راسل الفريق عبر واتساب.",
+        a: "يقدّم سول إزالة الشعر بالليزر والهيدرافيشل والعلاجات الجلدية والعناية بالبشرة. لمعرفة قائمة العلاجات الكاملة والحالية، اتصل على ⁦4444 6388⁩ أو راسل الفريق عبر واتساب.",
       },
       {
         q: "كيف يمكنني حجز موعد؟",
-        a: "أرسل طلبًا عبر النموذج في هذه الصفحة، وسيفتح واتساب ببياناتك، أو اتصل على ⁦4444 6388⁩. سيؤكد المركز موعدك معك.",
+        a: "أرسل طلبًا عبر النموذج في هذه الصفحة، أو اتصل على ⁦4444 6388⁩. سيتواصل معك المركز لتأكيد موعدك.",
       },
       {
         q: "أين يقع المركز؟",
-        a: "يقع مركز سول الطبي في منارات لوسيل، مدينة لوسيل، لوسيل، قطر (رمز Plus Code: ⁦9GPG+JXC⁩). استخدم الخريطة في هذه الصفحة للحصول على الاتجاهات.",
+        a: "يقع مركز سول الطبي في منارات لوسيل، مدينة لوسيل، قطر (رمز Plus Code: ⁦9GPG+JXC⁩). استخدم الخريطة في هذه الصفحة للحصول على الاتجاهات.",
       },
       {
         q: "كيف أتواصل مع مركز سول الطبي؟",
@@ -700,7 +658,7 @@ const ar: Dictionary = {
     ],
   },
   footer: {
-    line: "الجمال والعناية والثقة في لوسيل.",
+    line: "العناية بالبشرة والليزر في لوسيل.",
     visit: "زيارتنا",
     contact: "تواصل",
     explore: "استكشف",
@@ -710,7 +668,7 @@ const ar: Dictionary = {
     backToTop: "العودة إلى الأعلى",
     faq: "الأسئلة الشائعة",
   },
-  mobileBar: { call: "اتصال", whatsapp: "واتساب", book: "احجز", label: "تواصل سريع" },
+  mobileBar: { call: "اتصال", whatsapp: "واتساب", book: "احجز زيارتك", label: "تواصل سريع" },
 };
 
 export const dictionaries: Record<Lang, Dictionary> = { en, ar };
